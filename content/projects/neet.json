@@ -1,0 +1,158 @@
+{
+ "slug": "neet",
+ "crumb": "Fair Exams: NEET-UG 2024",
+ "status": "Complete, pre-registered",
+ "stack": "Python, exact tests, simulation",
+ "title": "Nine NEET-UG 2024 centres had more top scorers than random allotment allows, and all nine scored higher across the whole range of marks",
+ "hub": "Nine of 4,656 NEET-UG 2024 centres had more top scorers than random allotment allows",
+ "description": "A pre-registered audit of NEET-UG 2024's court-ordered centre-wise marks: 9 of 4,656 centres are anomalous under random allotment, and the screen's detection limits explain why the 2024 leak itself is invisible in totals.",
+ "standfirst": "In July 2024 the Supreme Court made the National Testing Agency publish the marks of all [[2,333,162]] NEET-UG candidates, centre by centre. Tested against the rest of its own city, [[9]] of [[4,656]] centres have more candidates in the national top 1% than random allotment allows, and every one of them is also higher at the bottom of its range, which is what a stronger cohort allotted together produces. Only one also has more top scorers than its own middle half predicts. A flag is a reason to review, never evidence of misconduct.",
+ "facts": [
+  [
+   "Candidates",
+   "2,333,162"
+  ],
+  [
+   "Centres tested",
+   "4,656"
+  ],
+  [
+   "Flagged, as registered",
+   "9"
+  ],
+  [
+   "Left after the tail test",
+   "1"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The question",
+   "p": [
+    "NEET-UG decides admission to every medical college in India. In 2024 the paper leaked at a centre in Hazaribagh, and the court ordered the centre-wise release; it remains the only one. So this file is the one chance to ask how far public marks can go: can they pick out a centre whose results are inconsistent with random allotment, and what size of fraud could they catch at all?"
+   ]
+  },
+  {
+   "h": "The data",
+   "p": [
+    "NTA's release of 20 July 2024: one PDF per centre with each candidate's serial number and total marks, no names or roll numbers. The pipeline reads a public parse of those PDFs only after checking 112 centres against NTA's own files, and the parsed file reproduces every figure the Supreme Court cited. No candidate-level row is published; the repository holds aggregates by centre, city and district."
+   ]
+  },
+  {
+   "h": "The method",
+   "p": [
+    "Candidates choose a city and NTA's software allots the centre within it. If allotment is random, each centre is a random draw from its city, so the number of top-1% scorers at a centre follows a hypergeometric distribution and an exact test compares it with the rest of the city. A design-effect allowance covers grouped allotment, and false discovery control holds the share of false flags at 5%. Every test, threshold and prediction was registered before any marks were analysed.",
+    "To learn what the screen can catch, fake frauds were planted in the real data and the screen rerun 400 times per setting. At 80% detection it needs about 10 boosted candidates at a small centre and 40 at a large one, and a leak spread across a whole city is invisible to a within-city test. That is why the 2024 leak does not show: as the blind test registered in advance predicted, none of the five incident centres is flagged."
+   ],
+   "figure": {
+    "file": "neet-z.png",
+    "w": 1280,
+    "h": 720,
+    "alt": "Histogram of centre z-scores for top-1% scorers on a log scale, closely following the normal curve of random allotment, with a few centres far out in the right tail.",
+    "caption": "Each centre's z-score for top-1% scorers against its own city. Almost every centre sits on the curve random allotment predicts; the flags are the few far to the right. Data: results/numbers.json."
+   }
+  },
+  {
+   "h": "What it found",
+   "p": [
+    "The nine flagged centres are six in Haryana and three in Gujarat, and all nine are shifted at their 10th and 25th percentiles too. A boost to some candidates raises the top of a distribution; it does not move the bottom. Under the tail-beyond-the-bulk test, added after the first results and labelled as such, one remains: R.K. University Unit-1 in Rajkot, with [[93]] top-1% scorers where random allotment predicts [[38.2]] and its own middle half [[34.7]]. A strong sub-cohort allotted together and a boost to some candidates fit these totals equally well; only item-level answers, which NTA holds, could separate them.",
+    "Top scores are concentrated: ten cities hold [[31%]] of the national top 1% with [[14%]] of candidates. And ranks are finer than the measurement behind them: at the court's seat line, one question answered right instead of wrong moves a candidate [[6,006]] places, and [[1,428]] candidates share a total of exactly 600."
+   ],
+   "figure": {
+    "file": "neet-flags.png",
+    "w": 1440,
+    "h": 1520,
+    "alt": "Twelve panels, each a flagged centre's marks against the rest of its city; the first nine sit to the right of their city at the bottom of the range as well as the top.",
+    "caption": "Each flagged centre (outline) against the rest of its city (grey), marks out of 720. The first nine are the registered flags; the last three come only from the later tail test. Data: results/numbers.json."
+   }
+  }
+ ],
+ "limits": [
+  "Totals only. Without item responses, a strong cohort and a boosted one look alike, and a leak spread across a city is invisible within it. Centre names appear only because NTA published them by court order; no finding of misconduct is made about any centre.",
+  "The design-effect allowance uses one national figure while grouping is uneven across states, so the screen is noisier where grouping is strongest.",
+  "The registered confirmatory run on the 2026 re-exam could not happen: no centre-wise release existed when the report was written. The work has not been peer reviewed."
+ ],
+ "reproduce": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt\nmake all    # download, verify against NTA's PDFs, every analysis, figures, report\nmake test",
+ "repo": "fair-exams",
+ "credit": "Data: National Testing Agency (court-ordered release, 20 July 2024), parsed by PardhavMaradani; NFHS-5 via jvargh7/nfhs5_factsheets.",
+ "copy": [
+  {
+   "from": "fair-exams/results/figures/screen_z_hist.png",
+   "to": "neet-z.png"
+  },
+  {
+   "from": "fair-exams/results/figures/flag_profiles.png",
+   "to": "neet-flags.png"
+  }
+ ],
+ "og": {
+  "eyebrow": "Fair Exams · NEET-UG 2024",
+  "big": "Nine of 4,656 NEET-UG 2024 centres had more top scorers than random allotment allows",
+  "left": "sanjanamaini.github.io/neet",
+  "right": "2,333,162 candidates",
+  "size": 46,
+  "image": "neet-z.png"
+ },
+ "thumb": "neet-z.png",
+ "checks": [
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "candidates",
+   "expect": 2333162
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "screen_centres",
+   "expect": 4656
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "flags_layer2",
+   "expect": 9
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "tail_flags_of_registered",
+   "expect": 1
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "tail_rk_k",
+   "expect": 93
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "tail_rk_E1",
+   "expect": 38.2,
+   "tol": 0.06
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "tail_rk_E",
+   "expect": 34.7,
+   "tol": 0.06
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "geo_top10_share_top1",
+   "expect": 0.31,
+   "tol": 0.006
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "geo_top10_share_candidates",
+   "expect": 0.14,
+   "tol": 0.006
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "fr_577_ranks_5",
+   "expect": 6006
+  },
+  {
+   "file": "fair-exams/results/numbers.json",
+   "path": "fr_600_tie",
+   "expect": 1428
+  }
+ ]
+}

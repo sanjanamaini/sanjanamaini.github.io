@@ -1,0 +1,158 @@
+{
+ "slug": "fuel-shock",
+ "crumb": "Fuel shock stress test",
+ "status": "Complete",
+ "stack": "Python, Monte Carlo, error-correction model",
+ "title": "Given the real 2026 oil shock, this trucking stress test predicted losses that never came",
+ "hub": "Given the real 2026 oil shock, a trucking stress test predicted losses that never came",
+ "description": "A stress test of 22 listed trucking companies, fed the real 2026 oil shock, predicted negative margins for 10 of 20; none reported one. Why the model missed, and what a better one needs.",
+ "standfirst": "A stress test of [[22]] listed trucking and logistics companies said [[16]] had more than a 5% chance of a negative operating margin within a year. Then a real oil shock arrived. Fed the actual Brent path, the model's mechanics predicted an average margin hit of [[7.6 points]] and negative margins for [[10 of 20]] companies with comparable results. None reported a negative margin, and [[16]] reported a higher one than a year earlier.",
+ "facts": [
+  [
+   "Companies screened",
+   "22, in five countries"
+  ],
+  [
+   "Predicted negative",
+   "10 of 20"
+  ],
+  [
+   "Reported negative",
+   "0"
+  ],
+  [
+   "Weeks of US diesel data",
+   "1,654"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The question",
+   "p": [
+    "When oil spikes, which trucking companies are at risk of losing money? Lenders, investors and shippers who depend on a carrier want to know before the quarterly results arrive. Version 0.3 (July 2026) built a stress test to tell them. Version 1.0 (October 2026) asks whether its mechanics, given the path the 2026 shock actually took, match what the companies then reported."
+   ]
+  },
+  {
+   "h": "The data",
+   "p": [
+    "Brent and US retail diesel prices from the US Energy Information Administration (public domain), and operating margins and quarterly results for 22 listed companies in the US, India, China, Germany and Brazil, retrieved through Yahoo Finance. Companies do not disclose fuel costs, so each gets its country's fuel share and pass-through, which are assumptions everywhere except the US."
+   ]
+  },
+  {
+   "h": "The method",
+   "p": [
+    "Version 0.3 simulates 10,000 mean-reverting oil price paths and moves each company's trailing margin by its country's fuel sensitivity, with surcharges recovering half the cost after six months. Version 1.0 reproduces it exactly, then finds the ranking was built in: a company's only input is its margin, so its breach chance is a function of one number, and the rank correlation is exactly [[-1]].",
+    "It re-estimates crude-to-diesel pass-through on [[1,654]] weeks of US data with an error-correction model: about a third passes through within five weeks, rises and falls at the same pace ([[p = 0.84]]), with a long-run elasticity of [[0.70]]. In 2026 even that fell short: diesel peaked at [[$5.64]] a gallon against [[$4.29]] predicted from crude alone, so the refining margin carried much of the shock."
+   ],
+   "figure": {
+    "file": "fuel-backtest.png",
+    "w": 1006,
+    "h": 620,
+    "alt": "Scatter of 20 companies: predicted margin falls of 4 to 13 points on the horizontal axis, reported changes on the vertical, almost all above zero.",
+    "caption": "Each dot is one company in the quarter ending June 2026: the margin change the model predicted against the change it reported from a year earlier. Every prediction is a fall; almost every company rose. Data: results_v1.json."
+   }
+  }
+ ],
+ "limits": [
+  "This tests the model's mechanics against one realised shock, not a forecast made in advance: version 0.3 was calibrated on prices up to 29 June 2026, after the shock began.",
+  "A change from a year earlier mixes oil with the freight cycle, pricing and company events, so it is not a clean counterfactual. It shows a cost-only model missed what moved margins, not that the shock helped them.",
+  "Fuel shares and the non-US pass-through rates are assumptions, and two of the 22 companies lack the quarters needed for the comparison."
+ ],
+ "changes": {
+  "h": "What the first version claimed",
+  "p": [
+   "That 16 of 22 companies were at risk and that a thin margin, not small size, marks the vulnerable. The second half was true by construction, since margin was the only input. What it missed dominated in 2026: surcharge clauses that pass fuel costs to shippers quickly, and freight rates that rise when capacity tightens. A better model needs the revenue side, the refining margin as its own risk factor, and separate regimes where retail prices are administered, as India's were until May 2026."
+  ]
+ },
+ "reproduce": "pip install -r requirements.txt\npython src/monte_carlo.py\npython src/company_survival.py\npython notebooks/02_rebuild_and_2026_backtest.py   # v1.0 audit and backtest: results_v1.json",
+ "repo": "fuel-shock-stress-test",
+ "credit": "Price data: U.S. Energy Information Administration. Company figures as reported, via Yahoo Finance.",
+ "copy": [
+  {
+   "from": "fuel-shock-stress-test/charts/07_backtest_2026.png",
+   "to": "fuel-backtest.png"
+  }
+ ],
+ "og": {
+  "eyebrow": "Fuel shock stress test · Python",
+  "big": "Given the real 2026 oil shock, a trucking stress test predicted losses that never came",
+  "left": "sanjanamaini.github.io/fuel-shock",
+  "right": "22 companies",
+  "size": 46,
+  "image": "fuel-backtest.png"
+ },
+ "thumb": "fuel-backtest.png",
+ "checks": [
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "v03_companies",
+   "expect": 22
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "v03_over5pct",
+   "expect": 16
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "backtest_companies",
+   "expect": 20
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "backtest_model_predicted_negative",
+   "expect": 10
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "backtest_negative_margin_2026q2",
+   "expect": 0
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "backtest_margin_rose_yoy",
+   "expect": 16
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "backtest_mean_model_hit",
+   "expect": 0.076,
+   "tol": 0.0006
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "rank_corr_distance_breach",
+   "expect": -1.0,
+   "tol": 1e-09
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "ecm_weeks",
+   "expect": 1654
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "ecm_asymmetry_p",
+   "expect": 0.84,
+   "tol": 0.006
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "passthrough_long_run",
+   "expect": 0.7,
+   "tol": 0.006
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "diesel_2026_peak_actual",
+   "expect": 5.64,
+   "tol": 0.006
+  },
+  {
+   "file": "fuel-shock-stress-test/results_v1.json",
+   "path": "diesel_2026_peak_model",
+   "expect": 4.29,
+   "tol": 0.006
+  }
+ ]
+}

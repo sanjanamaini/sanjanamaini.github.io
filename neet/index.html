@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine NEET-UG 2024 centres had more top scorers than random allotment allows, and all nine scored higher across the whole range of marks | Sanjana Maini</title>
+<meta name="description" content="A pre-registered audit of NEET-UG 2024&#x27;s court-ordered centre-wise marks: 9 of 4,656 centres are anomalous under random allotment, and the screen&#x27;s detection limits explain why the 2024 leak itself is invisible in totals.">
+<link rel="canonical" href="https://sanjanamaini.github.io/neet/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanjana Maini">
+<meta property="og:title" content="Nine NEET-UG 2024 centres had more top scorers than random allotment allows, and all nine scored higher across the whole range of marks | Sanjana Maini">
+<meta property="og:description" content="A pre-registered audit of NEET-UG 2024&#x27;s court-ordered centre-wise marks: 9 of 4,656 centres are anomalous under random allotment, and the screen&#x27;s detection limits explain why the 2024 leak itself is invisible in totals.">
+<meta property="og:url" content="https://sanjanamaini.github.io/neet/">
+<meta property="og:image" content="https://sanjanamaini.github.io/og/neet.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B60'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26Z4TV16K4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());var c={};try{var q=location.search;if(/[?&]me=1/.test(q))localStorage.setItem("sm_me","1");if(/[?&]me=0/.test(q))localStorage.removeItem("sm_me");if(localStorage.getItem("sm_me")==="1")c.traffic_type="internal"}catch(e){}gtag("config","G-26Z4TV16K4",c);</script>
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="mark" href="../">Sanjana Maini</a>
+  <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="../#contact">Contact</a><button class="theme" type="button" id="t" aria-label="Switch light or dark mode">Light / dark</button></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../#projects">Projects</a> / Fair Exams: NEET-UG 2024</p>
+  <span class="status">Complete, pre-registered &middot; numbers checked 2026-12-15</span>
+  <h1>Nine NEET-UG 2024 centres had more top scorers than random allotment allows, and all nine scored higher across the whole range of marks</h1>
+  <p class="standfirst">In July 2024 the Supreme Court made the National Testing Agency publish the marks of all <span class="num">2,333,162</span> NEET-UG candidates, centre by centre. Tested against the rest of its own city, <span class="num">9</span> of <span class="num">4,656</span> centres have more candidates in the national top 1% than random allotment allows, and every one of them is also higher at the bottom of its range, which is what a stronger cohort allotted together produces. Only one also has more top scorers than its own middle half predicts. A flag is a reason to review, never evidence of misconduct.</p>
+  <dl class="facts">
+    <div><dt>Candidates</dt><dd>2,333,162</dd></div>
+    <div><dt>Centres tested</dt><dd>4,656</dd></div>
+    <div><dt>Flagged, as registered</dt><dd>9</dd></div>
+    <div><dt>Left after the tail test</dt><dd>1</dd></div>
+  </dl>
+  <h2><span class="n">01</span>The question</h2>
+  <p>NEET-UG decides admission to every medical college in India. In 2024 the paper leaked at a centre in Hazaribagh, and the court ordered the centre-wise release; it remains the only one. So this file is the one chance to ask how far public marks can go: can they pick out a centre whose results are inconsistent with random allotment, and what size of fraud could they catch at all?</p>
+  <h2><span class="n">02</span>The data</h2>
+  <p>NTA&#x27;s release of 20 July 2024: one PDF per centre with each candidate&#x27;s serial number and total marks, no names or roll numbers. The pipeline reads a public parse of those PDFs only after checking 112 centres against NTA&#x27;s own files, and the parsed file reproduces every figure the Supreme Court cited. No candidate-level row is published; the repository holds aggregates by centre, city and district.</p>
+  <h2><span class="n">03</span>The method</h2>
+  <p>Candidates choose a city and NTA&#x27;s software allots the centre within it. If allotment is random, each centre is a random draw from its city, so the number of top-1% scorers at a centre follows a hypergeometric distribution and an exact test compares it with the rest of the city. A design-effect allowance covers grouped allotment, and false discovery control holds the share of false flags at 5%. Every test, threshold and prediction was registered before any marks were analysed.</p>
+  <p>To learn what the screen can catch, fake frauds were planted in the real data and the screen rerun 400 times per setting. At 80% detection it needs about 10 boosted candidates at a small centre and 40 at a large one, and a leak spread across a whole city is invisible to a within-city test. That is why the 2024 leak does not show: as the blind test registered in advance predicted, none of the five incident centres is flagged.</p>
+  <figure>
+    <div class="plate"><img src="../assets/fig/neet-z.png" width="1280" height="720" alt="Histogram of centre z-scores for top-1% scorers on a log scale, closely following the normal curve of random allotment, with a few centres far out in the right tail."></div>
+    <figcaption><strong>Figure.</strong> Each centre&#x27;s z-score for top-1% scorers against its own city. Almost every centre sits on the curve random allotment predicts; the flags are the few far to the right. Data: results/numbers.json.</figcaption>
+  </figure>
+  <h2><span class="n">04</span>What it found</h2>
+  <p>The nine flagged centres are six in Haryana and three in Gujarat, and all nine are shifted at their 10th and 25th percentiles too. A boost to some candidates raises the top of a distribution; it does not move the bottom. Under the tail-beyond-the-bulk test, added after the first results and labelled as such, one remains: R.K. University Unit-1 in Rajkot, with <span class="num">93</span> top-1% scorers where random allotment predicts <span class="num">38.2</span> and its own middle half <span class="num">34.7</span>. A strong sub-cohort allotted together and a boost to some candidates fit these totals equally well; only item-level answers, which NTA holds, could separate them.</p>
+  <p>Top scores are concentrated: ten cities hold <span class="num">31%</span> of the national top 1% with <span class="num">14%</span> of candidates. And ranks are finer than the measurement behind them: at the court&#x27;s seat line, one question answered right instead of wrong moves a candidate <span class="num">6,006</span> places, and <span class="num">1,428</span> candidates share a total of exactly 600.</p>
+  <figure>
+    <div class="plate"><img src="../assets/fig/neet-flags.png" width="1440" height="1520" alt="Twelve panels, each a flagged centre&#x27;s marks against the rest of its city; the first nine sit to the right of their city at the bottom of the range as well as the top."></div>
+    <figcaption><strong>Figure.</strong> Each flagged centre (outline) against the rest of its city (grey), marks out of 720. The first nine are the registered flags; the last three come only from the later tail test. Data: results/numbers.json.</figcaption>
+  </figure>
+  <h2><span class="n">05</span>What this does not show</h2>
+  <div class="limits"><ul>
+    <li>Totals only. Without item responses, a strong cohort and a boosted one look alike, and a leak spread across a city is invisible within it. Centre names appear only because NTA published them by court order; no finding of misconduct is made about any centre.</li>
+    <li>The design-effect allowance uses one national figure while grouping is uneven across states, so the screen is noisier where grouping is strongest.</li>
+    <li>The registered confirmatory run on the 2026 re-exam could not happen: no centre-wise release existed when the report was written. The work has not been peer reviewed.</li>
+  </ul></div>
+  <h2><span class="n">06</span>Reproduce it</h2>
+  <pre>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+make all    # download, verify against NTA&#x27;s PDFs, every analysis, figures, report
+make test</pre>
+  <p class="note">Source and code: <a href="https://github.com/sanjanamaini/fair-exams?utm_source=site&amp;utm_medium=project_page&amp;utm_campaign=neet" data-track="repo" data-project="neet">repository</a>.  Data: National Testing Agency (court-ordered release, 20 July 2024), parsed by PardhavMaradani; NFHS-5 via jvargh7/nfhs5_factsheets.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <a href="mailto:sanjumaini18@gmail.com" data-track="email">sanjumaini18@gmail.com</a> &middot;
+  <a href="https://www.linkedin.com/in/sanjanamaini/" data-track="linkedin" rel="me">LinkedIn</a> &middot;
+  <a href="../">All projects</a>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body></html>

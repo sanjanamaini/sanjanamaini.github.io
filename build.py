@@ -10,7 +10,7 @@ Inline markup in content text: [[12.3%]] renders as a mono number. Everything el
 """
 import json, os, re, sys, shutil, subprocess, datetime, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
-GH = os.path.dirname(ROOT)            # sibling project repos live next to this one
+GH = os.environ.get("SITE_REPOS") or os.path.dirname(ROOT)   # sibling project repos live next to this one (SITE_REPOS overrides, e.g. from a worktree)
 SITE = json.load(open(os.path.join(ROOT, "content/site.json"), encoding="utf8"))
 BASE = SITE["base_url"].rstrip("/")
 TODAY = datetime.date.today().isoformat()

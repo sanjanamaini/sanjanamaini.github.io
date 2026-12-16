@@ -1,0 +1,158 @@
+{
+ "slug": "ev-trucks",
+ "crumb": "Diesel or electric truck",
+ "status": "Complete",
+ "stack": "Excel, Python, real options, Monte Carlo",
+ "title": "Diesel or electric truck in India is a coin toss, decided by the power tariff",
+ "hub": "Diesel or electric truck in India is a coin toss, decided by the power tariff",
+ "description": "An audit of a real-options model for an Indian trucking fleet: the diesel truck's 42% lead falls to 7%, and the electric truck wins 44.5% of 20,000 draws, mostly on the electricity tariff and energy use.",
+ "standfirst": "The first version of this model said a diesel truck beats an electric one by [[42%]] in net present value, with the option to wait a year worth nothing. An audit found it froze diesel at the purchase-day price for eight years and compared trucks built for different jobs. Drawing every uncertain input from a plausible range [[20,000]] times, the electric truck comes out ahead in [[44.5%]] of draws, and the electricity tariff and the truck's energy use move the answer far more than diesel does.",
+ "facts": [
+  [
+   "Diesel prices",
+   "2004 to 2026"
+  ],
+  [
+   "Monte Carlo draws",
+   "20,000"
+  ],
+  [
+   "Electric truck wins",
+   "44.5%"
+  ],
+  [
+   "Running cost per km",
+   "Rs 21.41 vs 21.82"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The question",
+   "p": [
+    "An Indian trucking operator replacing a truck can buy diesel, buy electric, or wait a year and decide with more information. Electric trucks cost more to buy and less to run, and the diesel price moves. Version 1 (July 2026) framed it as a real option; version 2 (October 2026) checks whether that answer holds."
+   ]
+  },
+  {
+   "h": "The data",
+   "p": [
+    "Published specifications for the diesel Ashok Leyland AVTR 1920 (Rs 25.5 lakh, 5.5 km a litre) and the electric Tata Prima E.28K (Rs 40 lakh, 453 kWh, 175 km a charge), and annual Indian retail diesel prices from 2004 to 2026. Tariff, maintenance, freight rate and distance are estimates, labelled as such in the workbook."
+   ]
+  },
+  {
+   "h": "The method",
+   "p": [
+    "Version 1 is a binomial tree on the diesel price, built as an Excel workbook with live formulas: at each yearly decision date it compares buying electric, buying diesel or waiting, at a 12% discount rate. Version 2 rebuilds it in Python, reproduces every number (including a break-even diesel price of [[Rs 117.31]] a litre), checks whether the inputs describe one decision, swings each input across a stated range, and draws all eight together.",
+    "The diesel lead came mostly from one inconsistency: the tree lets diesel drift up between decisions but values each truck as if fuel stayed at the purchase-day price. With fuel following the model's own drift, the gap shrinks from 42% to [[7%]]. Per km, the trucks cost almost the same to run, so small changes in what sets running cost decide everything."
+   ],
+   "figure": {
+    "file": "ev-tornado.png",
+    "w": 1184,
+    "h": 588,
+    "alt": "Tornado chart: the electricity tariff and the electric truck's energy use swing the NPV gap far more than diesel price, mileage or the discount rate.",
+    "caption": "How far the NPV gap moves when one input swings across its range. Across Rs 5 to 12 a kWh, the tariff alone moves it from electric [[Rs 13 lakh]] ahead to diesel [[Rs 68 lakh]] ahead. Data: results_v2.json."
+   }
+  }
+ ],
+ "limits": [
+  "The input ranges are assumptions, including the low end of heavy electric truck energy use (1.3 kWh a km).",
+  "The two trucks do different jobs (an 18.5-tonne haulage truck against a 28-tonne tipper), and the model runs both further than one charge a day allows.",
+  "Battery degradation, resale value and financing are outside both versions, and the diesel price source page has since been removed, so the series' basis cannot be checked.",
+  "There is no replacement cycle, so the option a fleet really holds, switching technology at the next replacement, is described, not valued."
+ ],
+ "changes": {
+  "h": "What the first version claimed",
+  "p": [
+   "Rs 52.8 lakh of NPV for diesel against Rs 37.1 lakh for electric, a 42% gap, and no value in waiting. Waiting stays worthless in version 2 too, but for a structural reason: in the tree, waiting means running no truck for a year. The median of the 20,000 draws leaves diesel only [[Rs 3.0 lakh]] ahead. Before running any option model, an operator should get a tariff quote for the depot and measure kWh per km on the real route."
+  ]
+ },
+ "reproduce": "pip install -r requirements.txt\npython data/calibrate_volatility.py\npython excel/build_model.py              # v1 workbook\npython notebooks/ev_vs_diesel_audit.py   # v2 audit: results_v2.json, charts 03 and 04",
+ "repo": "ev-fleet-real-options-india",
+ "credit": "Truck specifications from cardekho and trucksbuses.com; diesel prices compiled from cleartax.in.",
+ "copy": [
+  {
+   "from": "ev-fleet-real-options-india/charts/03_tornado.png",
+   "to": "ev-tornado.png"
+  },
+  {
+   "from": "ev-fleet-real-options-india/charts/04_monte_carlo.png",
+   "to": "ev-monte-carlo.png"
+  }
+ ],
+ "og": {
+  "eyebrow": "EV or diesel truck · Excel, Python",
+  "big": "Diesel or electric truck in India is a coin toss, decided by the power tariff",
+  "left": "sanjanamaini.github.io/ev-trucks",
+  "right": "20,000 draws",
+  "size": 48,
+  "image": "ev-monte-carlo.png"
+ },
+ "thumb": "ev-monte-carlo.png",
+ "checks": [
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "v1_npv_diesel",
+   "expect": 5280807,
+   "tol": 1
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "v1_npv_ev",
+   "expect": 3711384,
+   "tol": 1
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "mc_p_ev_better",
+   "expect": 0.445,
+   "tol": 0.0006
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "npv_diesel_fuel_growth_0.051",
+   "expect": 3973032,
+   "tol": 1
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "ev_cost_per_km",
+   "expect": 21.41,
+   "tol": 0.006
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "diesel_cost_per_km",
+   "expect": 21.82,
+   "tol": 0.006
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "mc_median_gap",
+   "expect": -302642,
+   "tol": 1
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "v1_breakeven_price",
+   "expect": 117.31,
+   "tol": 0.006
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "tornado/7/gap_at_low",
+   "expect": 1323872,
+   "tol": 1
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "tornado/7/gap_at_high",
+   "expect": -6777355,
+   "tol": 1
+  },
+  {
+   "file": "ev-fleet-real-options-india/results_v2.json",
+   "path": "option_value_by_sigma/4/option_value_lakh",
+   "expect": 3.732,
+   "tol": 0.001
+  }
+ ]
+}

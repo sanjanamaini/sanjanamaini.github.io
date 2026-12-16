@@ -6,10 +6,10 @@
  "ga_measurement_id": "G-26Z4TV16K4",
  "description": "Data analysis in SQL, Power BI and Python. Each project leads with its finding and states what it does not show.",
  "hero_title": "Findings first, with the limits stated",
- "hero_text": "I am a computer science graduate (AI and ML) looking for data and BI analyst roles, or applied AI and automation roles. Each project below starts with its finding, then the question, the data, the method and what it does not show. When a number turns out wrong, the page says so.",
+ "hero_text": "I am a computer science graduate (AI and ML) looking for data, business and product analyst roles, or data science and applied AI roles. Each project below starts with its finding, then the question, the data, the method and what it does not show. When a number turns out wrong, the page says so.",
  "about": [
   "B.Tech in Computer Science and Engineering (AI and ML), SRM University AP, 2021 to 2025. I work on the seam between data and decisions: SQL, Power BI and Python on real datasets, evaluated the way the decision will actually be made.",
-  "I also build systems that act on decisions: Pilot, a five-agent prototype that operates a browser from a plain-English goal. Based in Vijayawada; open to Gurugram, Bengaluru, Hyderabad, Mumbai or remote work. Available from December 2026."
+  "I also build systems that act on decisions: Pilot, a five-agent prototype that operates a browser from a plain-English goal. Based in Vijayawada; open to Gurugram, Bengaluru, Hyderabad, Mumbai or remote work. Available from mid-January 2027."
  ],
  "experience": [
   {
@@ -61,7 +61,7 @@
   ]
  ],
  "certifications": "Product Matters 5.0, E-Cell IIT Guwahati (Certificate of Merit, top 15%). NPTEL Foundations of R Software, IIT Kanpur (Elite + Gold, 94%). Data Analytics Job Simulation, Deloitte (Forage). IBM Exploratory Data Analysis for Machine Learning. Google Foundations of Project Management.",
- "contact_text": "Open to data and BI analyst roles and applied AI or automation roles, in Gurugram, Bengaluru, Hyderabad, Mumbai or remote. The quickest way to reach me is email.",
+ "contact_text": "Open to data, business and product analyst roles and to data science and applied AI roles, in Gurugram, Bengaluru, Hyderabad, Mumbai or remote. The quickest way to reach me is email.",
  "og": {
   "eyebrow": "Sanjana Maini",
   "big": "Data analysis in SQL, Power BI and Python, with the limits stated",
@@ -73,16 +73,21 @@
  "project_order": [
   "indigo",
   "layoff",
+  "neet",
+  "mutual-funds",
   "retail",
   "withdrawal",
   "fraud",
+  "myntra",
+  "fuel-shock",
+  "ev-trucks",
   "pilot"
  ],
  "hero": {
   "eyebrow": "Data analyst · SQL, Power BI, Python",
   "name": "Sanjana Maini",
   "line": "I find the decision inside messy data, and show how sure I am.",
-  "text": "Computer science graduate (AI and ML) looking for data and BI analyst roles, or applied AI and automation roles. Every project below starts with its finding and states what it does not show. When a number turns out wrong, the page says so.",
+  "text": "Computer science graduate (AI and ML) looking for data, business and product analyst roles, or data science and applied AI roles. Every project below starts with its finding and states what it does not show. When a number turns out wrong, the page says so.",
   "photo": "assets/me.jpg",
   "photo_alt": "Portrait of Sanjana Maini"
  },

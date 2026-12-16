@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Given the real 2026 oil shock, this trucking stress test predicted losses that never came | Sanjana Maini</title>
+<meta name="description" content="A stress test of 22 listed trucking companies, fed the real 2026 oil shock, predicted negative margins for 10 of 20; none reported one. Why the model missed, and what a better one needs.">
+<link rel="canonical" href="https://sanjanamaini.github.io/fuel-shock/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanjana Maini">
+<meta property="og:title" content="Given the real 2026 oil shock, this trucking stress test predicted losses that never came | Sanjana Maini">
+<meta property="og:description" content="A stress test of 22 listed trucking companies, fed the real 2026 oil shock, predicted negative margins for 10 of 20; none reported one. Why the model missed, and what a better one needs.">
+<meta property="og:url" content="https://sanjanamaini.github.io/fuel-shock/">
+<meta property="og:image" content="https://sanjanamaini.github.io/og/fuel-shock.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B60'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26Z4TV16K4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());var c={};try{var q=location.search;if(/[?&]me=1/.test(q))localStorage.setItem("sm_me","1");if(/[?&]me=0/.test(q))localStorage.removeItem("sm_me");if(localStorage.getItem("sm_me")==="1")c.traffic_type="internal"}catch(e){}gtag("config","G-26Z4TV16K4",c);</script>
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="mark" href="../">Sanjana Maini</a>
+  <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="../#contact">Contact</a><button class="theme" type="button" id="t" aria-label="Switch light or dark mode">Light / dark</button></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../#projects">Projects</a> / Fuel shock stress test</p>
+  <span class="status">Complete &middot; numbers checked 2026-12-15</span>
+  <h1>Given the real 2026 oil shock, this trucking stress test predicted losses that never came</h1>
+  <p class="standfirst">A stress test of <span class="num">22</span> listed trucking and logistics companies said <span class="num">16</span> had more than a 5% chance of a negative operating margin within a year. Then a real oil shock arrived. Fed the actual Brent path, the model&#x27;s mechanics predicted an average margin hit of <span class="num">7.6 points</span> and negative margins for <span class="num">10 of 20</span> companies with comparable results. None reported a negative margin, and <span class="num">16</span> reported a higher one than a year earlier.</p>
+  <dl class="facts">
+    <div><dt>Companies screened</dt><dd>22, in five countries</dd></div>
+    <div><dt>Predicted negative</dt><dd>10 of 20</dd></div>
+    <div><dt>Reported negative</dt><dd>0</dd></div>
+    <div><dt>Weeks of US diesel data</dt><dd>1,654</dd></div>
+  </dl>
+  <h2><span class="n">01</span>The question</h2>
+  <p>When oil spikes, which trucking companies are at risk of losing money? Lenders, investors and shippers who depend on a carrier want to know before the quarterly results arrive. Version 0.3 (July 2026) built a stress test to tell them. Version 1.0 (October 2026) asks whether its mechanics, given the path the 2026 shock actually took, match what the companies then reported.</p>
+  <h2><span class="n">02</span>The data</h2>
+  <p>Brent and US retail diesel prices from the US Energy Information Administration (public domain), and operating margins and quarterly results for 22 listed companies in the US, India, China, Germany and Brazil, retrieved through Yahoo Finance. Companies do not disclose fuel costs, so each gets its country&#x27;s fuel share and pass-through, which are assumptions everywhere except the US.</p>
+  <h2><span class="n">03</span>The method</h2>
+  <p>Version 0.3 simulates 10,000 mean-reverting oil price paths and moves each company&#x27;s trailing margin by its country&#x27;s fuel sensitivity, with surcharges recovering half the cost after six months. Version 1.0 reproduces it exactly, then finds the ranking was built in: a company&#x27;s only input is its margin, so its breach chance is a function of one number, and the rank correlation is exactly <span class="num">-1</span>.</p>
+  <p>It re-estimates crude-to-diesel pass-through on <span class="num">1,654</span> weeks of US data with an error-correction model: about a third passes through within five weeks, rises and falls at the same pace (<span class="num">p = 0.84</span>), with a long-run elasticity of <span class="num">0.70</span>. In 2026 even that fell short: diesel peaked at <span class="num">$5.64</span> a gallon against <span class="num">$4.29</span> predicted from crude alone, so the refining margin carried much of the shock.</p>
+  <figure>
+    <div class="plate"><img src="../assets/fig/fuel-backtest.png" width="1006" height="620" alt="Scatter of 20 companies: predicted margin falls of 4 to 13 points on the horizontal axis, reported changes on the vertical, almost all above zero."></div>
+    <figcaption><strong>Figure.</strong> Each dot is one company in the quarter ending June 2026: the margin change the model predicted against the change it reported from a year earlier. Every prediction is a fall; almost every company rose. Data: results_v1.json.</figcaption>
+  </figure>
+  <h2><span class="n">04</span>What this does not show</h2>
+  <div class="limits"><ul>
+    <li>This tests the model&#x27;s mechanics against one realised shock, not a forecast made in advance: version 0.3 was calibrated on prices up to 29 June 2026, after the shock began.</li>
+    <li>A change from a year earlier mixes oil with the freight cycle, pricing and company events, so it is not a clean counterfactual. It shows a cost-only model missed what moved margins, not that the shock helped them.</li>
+    <li>Fuel shares and the non-US pass-through rates are assumptions, and two of the 22 companies lack the quarters needed for the comparison.</li>
+  </ul></div>
+  <h2><span class="n">05</span>What the first version claimed</h2>
+  <p>That 16 of 22 companies were at risk and that a thin margin, not small size, marks the vulnerable. The second half was true by construction, since margin was the only input. What it missed dominated in 2026: surcharge clauses that pass fuel costs to shippers quickly, and freight rates that rise when capacity tightens. A better model needs the revenue side, the refining margin as its own risk factor, and separate regimes where retail prices are administered, as India&#x27;s were until May 2026.</p>
+  <h2><span class="n">06</span>Reproduce it</h2>
+  <pre>pip install -r requirements.txt
+python src/monte_carlo.py
+python src/company_survival.py
+python notebooks/02_rebuild_and_2026_backtest.py   # v1.0 audit and backtest: results_v1.json</pre>
+  <p class="note">Source and code: <a href="https://github.com/sanjanamaini/fuel-shock-stress-test?utm_source=site&amp;utm_medium=project_page&amp;utm_campaign=fuel-shock" data-track="repo" data-project="fuel-shock">repository</a>.  Price data: U.S. Energy Information Administration. Company figures as reported, via Yahoo Finance.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <a href="mailto:sanjumaini18@gmail.com" data-track="email">sanjumaini18@gmail.com</a> &middot;
+  <a href="https://www.linkedin.com/in/sanjanamaini/" data-track="linkedin" rel="me">LinkedIn</a> &middot;
+  <a href="../">All projects</a>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body></html>

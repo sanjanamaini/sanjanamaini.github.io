@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diesel or electric truck in India is a coin toss, decided by the power tariff | Sanjana Maini</title>
+<meta name="description" content="An audit of a real-options model for an Indian trucking fleet: the diesel truck&#x27;s 42% lead falls to 7%, and the electric truck wins 44.5% of 20,000 draws, mostly on the electricity tariff and energy use.">
+<link rel="canonical" href="https://sanjanamaini.github.io/ev-trucks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanjana Maini">
+<meta property="og:title" content="Diesel or electric truck in India is a coin toss, decided by the power tariff | Sanjana Maini">
+<meta property="og:description" content="An audit of a real-options model for an Indian trucking fleet: the diesel truck&#x27;s 42% lead falls to 7%, and the electric truck wins 44.5% of 20,000 draws, mostly on the electricity tariff and energy use.">
+<meta property="og:url" content="https://sanjanamaini.github.io/ev-trucks/">
+<meta property="og:image" content="https://sanjanamaini.github.io/og/ev-trucks.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B60'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26Z4TV16K4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());var c={};try{var q=location.search;if(/[?&]me=1/.test(q))localStorage.setItem("sm_me","1");if(/[?&]me=0/.test(q))localStorage.removeItem("sm_me");if(localStorage.getItem("sm_me")==="1")c.traffic_type="internal"}catch(e){}gtag("config","G-26Z4TV16K4",c);</script>
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="mark" href="../">Sanjana Maini</a>
+  <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="../#contact">Contact</a><button class="theme" type="button" id="t" aria-label="Switch light or dark mode">Light / dark</button></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../#projects">Projects</a> / Diesel or electric truck</p>
+  <span class="status">Complete &middot; numbers checked 2026-12-15</span>
+  <h1>Diesel or electric truck in India is a coin toss, decided by the power tariff</h1>
+  <p class="standfirst">The first version of this model said a diesel truck beats an electric one by <span class="num">42%</span> in net present value, with the option to wait a year worth nothing. An audit found it froze diesel at the purchase-day price for eight years and compared trucks built for different jobs. Drawing every uncertain input from a plausible range <span class="num">20,000</span> times, the electric truck comes out ahead in <span class="num">44.5%</span> of draws, and the electricity tariff and the truck&#x27;s energy use move the answer far more than diesel does.</p>
+  <dl class="facts">
+    <div><dt>Diesel prices</dt><dd>2004 to 2026</dd></div>
+    <div><dt>Monte Carlo draws</dt><dd>20,000</dd></div>
+    <div><dt>Electric truck wins</dt><dd>44.5%</dd></div>
+    <div><dt>Running cost per km</dt><dd>Rs 21.41 vs 21.82</dd></div>
+  </dl>
+  <h2><span class="n">01</span>The question</h2>
+  <p>An Indian trucking operator replacing a truck can buy diesel, buy electric, or wait a year and decide with more information. Electric trucks cost more to buy and less to run, and the diesel price moves. Version 1 (July 2026) framed it as a real option; version 2 (October 2026) checks whether that answer holds.</p>
+  <h2><span class="n">02</span>The data</h2>
+  <p>Published specifications for the diesel Ashok Leyland AVTR 1920 (Rs 25.5 lakh, 5.5 km a litre) and the electric Tata Prima E.28K (Rs 40 lakh, 453 kWh, 175 km a charge), and annual Indian retail diesel prices from 2004 to 2026. Tariff, maintenance, freight rate and distance are estimates, labelled as such in the workbook.</p>
+  <h2><span class="n">03</span>The method</h2>
+  <p>Version 1 is a binomial tree on the diesel price, built as an Excel workbook with live formulas: at each yearly decision date it compares buying electric, buying diesel or waiting, at a 12% discount rate. Version 2 rebuilds it in Python, reproduces every number (including a break-even diesel price of <span class="num">Rs 117.31</span> a litre), checks whether the inputs describe one decision, swings each input across a stated range, and draws all eight together.</p>
+  <p>The diesel lead came mostly from one inconsistency: the tree lets diesel drift up between decisions but values each truck as if fuel stayed at the purchase-day price. With fuel following the model&#x27;s own drift, the gap shrinks from 42% to <span class="num">7%</span>. Per km, the trucks cost almost the same to run, so small changes in what sets running cost decide everything.</p>
+  <figure>
+    <div class="plate"><img src="../assets/fig/ev-tornado.png" width="1184" height="588" alt="Tornado chart: the electricity tariff and the electric truck&#x27;s energy use swing the NPV gap far more than diesel price, mileage or the discount rate."></div>
+    <figcaption><strong>Figure.</strong> How far the NPV gap moves when one input swings across its range. Across Rs 5 to 12 a kWh, the tariff alone moves it from electric <span class="num">Rs 13 lakh</span> ahead to diesel <span class="num">Rs 68 lakh</span> ahead. Data: results_v2.json.</figcaption>
+  </figure>
+  <h2><span class="n">04</span>What this does not show</h2>
+  <div class="limits"><ul>
+    <li>The input ranges are assumptions, including the low end of heavy electric truck energy use (1.3 kWh a km).</li>
+    <li>The two trucks do different jobs (an 18.5-tonne haulage truck against a 28-tonne tipper), and the model runs both further than one charge a day allows.</li>
+    <li>Battery degradation, resale value and financing are outside both versions, and the diesel price source page has since been removed, so the series&#x27; basis cannot be checked.</li>
+    <li>There is no replacement cycle, so the option a fleet really holds, switching technology at the next replacement, is described, not valued.</li>
+  </ul></div>
+  <h2><span class="n">05</span>What the first version claimed</h2>
+  <p>Rs 52.8 lakh of NPV for diesel against Rs 37.1 lakh for electric, a 42% gap, and no value in waiting. Waiting stays worthless in version 2 too, but for a structural reason: in the tree, waiting means running no truck for a year. The median of the 20,000 draws leaves diesel only <span class="num">Rs 3.0 lakh</span> ahead. Before running any option model, an operator should get a tariff quote for the depot and measure kWh per km on the real route.</p>
+  <h2><span class="n">06</span>Reproduce it</h2>
+  <pre>pip install -r requirements.txt
+python data/calibrate_volatility.py
+python excel/build_model.py              # v1 workbook
+python notebooks/ev_vs_diesel_audit.py   # v2 audit: results_v2.json, charts 03 and 04</pre>
+  <p class="note">Source and code: <a href="https://github.com/sanjanamaini/ev-fleet-real-options-india?utm_source=site&amp;utm_medium=project_page&amp;utm_campaign=ev-trucks" data-track="repo" data-project="ev-trucks">repository</a>.  Truck specifications from cardekho and trucksbuses.com; diesel prices compiled from cleartax.in.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <a href="mailto:sanjumaini18@gmail.com" data-track="email">sanjumaini18@gmail.com</a> &middot;
+  <a href="https://www.linkedin.com/in/sanjanamaini/" data-track="linkedin" rel="me">LinkedIn</a> &middot;
+  <a href="../">All projects</a>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Myntra&#x27;s &quot;Risky&quot; segment is a ratings cut-off: only 531 of its 18,319 products are reliably below 3.5 stars | Sanjana Maini</title>
+<meta name="description" content="A K-Means segment of 18,319 low-rated Myntra products turns out to be a cut on the rating alone. Weighted by how many reviews each rating rests on, 531 are reliably poor, and discounting barely relates to quality.">
+<link rel="canonical" href="https://sanjanamaini.github.io/myntra/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanjana Maini">
+<meta property="og:title" content="Myntra&#x27;s &quot;Risky&quot; segment is a ratings cut-off: only 531 of its 18,319 products are reliably below 3.5 stars | Sanjana Maini">
+<meta property="og:description" content="A K-Means segment of 18,319 low-rated Myntra products turns out to be a cut on the rating alone. Weighted by how many reviews each rating rests on, 531 are reliably poor, and discounting barely relates to quality.">
+<meta property="og:url" content="https://sanjanamaini.github.io/myntra/">
+<meta property="og:image" content="https://sanjanamaini.github.io/og/myntra.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B60'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26Z4TV16K4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());var c={};try{var q=location.search;if(/[?&]me=1/.test(q))localStorage.setItem("sm_me","1");if(/[?&]me=0/.test(q))localStorage.removeItem("sm_me");if(localStorage.getItem("sm_me")==="1")c.traffic_type="internal"}catch(e){}gtag("config","G-26Z4TV16K4",c);</script>
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="mark" href="../">Sanjana Maini</a>
+  <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="../#contact">Contact</a><button class="theme" type="button" id="t" aria-label="Switch light or dark mode">Light / dark</button></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../#projects">Projects</a> / Myntra catalogue audit</p>
+  <span class="status">Complete &middot; numbers checked 2026-12-15</span>
+  <h1>Myntra&#x27;s &quot;Risky&quot; segment is a ratings cut-off: only <span class="num">531</span> of its 18,319 products are reliably below 3.5 stars</h1>
+  <p class="standfirst">A first version of this project clustered Myntra listings and read one cluster, <span class="num">18,319</span> low-rated products on deep discounts, as discounting hiding a quality problem. Retested, the segment is a cut on the rating alone, most of its ratings rest on a handful of reviews, and once each rating is weighted by its evidence only <span class="num">531</span> (<span class="num">2.9%</span>) are reliably below 3.5 stars. Within the same brand and category, 10 more points of discount go with <span class="num">0.008</span> fewer stars.</p>
+  <dl class="facts">
+    <div><dt>Listings scraped</dt><dd>526,564</dd></div>
+    <div><dt>With a rating</dt><dd>190,412</dd></div>
+    <div><dt>&quot;Risky&quot; segment</dt><dd>18,319</dd></div>
+    <div><dt>Reliably below 3.5 stars</dt><dd>531</dd></div>
+  </dl>
+  <h2><span class="n">01</span>The question</h2>
+  <p>A category manager with half a million listings wants to know which products to review or delist. The first version&#x27;s answer was a whole segment of 18,319 products. The question here is whether deep discounts really go with poor products, and how many products the ratings can condemn once you account for how few reviews most of them have.</p>
+  <h2><span class="n">02</span>The data</h2>
+  <p>A scrape of <span class="num">526,564</span> Myntra listings published on Kaggle as &quot;Myntra Fashion Clothing&quot;: brand, category, original and discounted price, average rating and review count. Only <span class="num">190,412</span> carry a rating. The scrape&#x27;s date and licence are not documented, so the repository publishes aggregates only and a script downloads the source file.</p>
+  <h2><span class="n">03</span>The method</h2>
+  <p>The old clustering is rebuilt first and checked: silhouette never rises above <span class="num">0.30</span> for any number of clusters, while the four-cluster cut is stable across bootstrap samples, so K-Means is slicing a smooth spread, not finding kinds of product. A two-level decision tree that splits on the rating alone reproduces &quot;Risky&quot; membership for <span class="num">96.4%</span> of products.</p>
+  <p>A displayed rating is an average of a few reviews, so it is part quality and part noise. Fitting how the spread of ratings shrinks as review counts grow gives both parts: single reviews disagree by about <span class="num">1.09</span> stars, while true quality varies by only <span class="num">0.34</span>. Each rating is then pulled toward the catalogue mean in proportion to how little evidence it has (empirical Bayes), and a product counts as reliably poor when the chance its true rating is below 3.5 is 0.9 or more. The median &quot;Risky&quot; product has <span class="num">9</span> reviews.</p>
+  <figure>
+    <div class="plate"><img src="../assets/fig/myntra-shrinkage.png" width="1742" height="587" alt="Left: the variance of displayed ratings falls as review counts rise, with a fitted line. Right: displayed ratings and their shrunk estimates against review count; ratings with few reviews are pulled hardest toward the mean."></div>
+    <figcaption><strong>Figure.</strong> Left: ratings built on fewer reviews scatter more; the fitted line gives the two spreads the shrinkage needs. Right: each displayed rating (grey) and its estimate after shrinkage (blue). Data: results/metrics.json.</figcaption>
+  </figure>
+  <h2><span class="n">04</span>What it found</h2>
+  <p>The first version could not test its own claim: its cleaning dropped the <span class="num">72,847</span> rated products that sell at full price, so everything it analysed was discounted. With them back, full-price products average <span class="num">4.13</span> stars against <span class="num">4.08</span> for discounted ones.</p>
+  <p>Comparing products of the same brand and category (<span class="num">183,476</span> products in <span class="num">4,029</span> groups), discount depth barely relates to quality. Across the whole rated catalogue, <span class="num">911</span> listings are reliably below 3.5 stars: that is the short list worth a category manager&#x27;s time, and no brand with 20 or more rated products has a fifth of its range on it.</p>
+  <figure>
+    <div class="plate"><img src="../assets/fig/myntra-by-discount.png" width="1006" height="524" alt="Bar chart of the share of products reliably below 3.5 stars by discount band, all under about 1 percent."></div>
+    <figcaption><strong>Figure.</strong> Share of products reliably below 3.5 stars, by discount band. Reliably poor products are rare at every discount level. Data: results/metrics.json.</figcaption>
+  </figure>
+  <h2><span class="n">05</span>What this does not show</h2>
+  <div class="limits"><ul>
+    <li>The scrape&#x27;s date and terms are unknown, and reviews are not sales, so nothing here measures revenue or returns.</li>
+    <li>Ratings arrive as averages without their distribution, so the noise model is an approximation (R-squared <span class="num">0.89</span>); the 531 is an estimate, not an exact count.</li>
+    <li>The within-brand comparison removes differences between brands and categories, not unmeasured ones such as a product&#x27;s age or season.</li>
+  </ul></div>
+  <h2><span class="n">06</span>What the first version claimed</h2>
+  <p>It reported the &quot;Risky&quot; cluster as <span class="num">3.26</span> stars on discounts of about 56%, and read it as discounting masking poor products. The cluster is real as a cut of the data, but it is a ratings threshold, its ratings are thin, and the discount story does not survive a comparison within brand and category.</p>
+  <h2><span class="n">07</span>Reproduce it</h2>
+  <pre>python -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/get_data.py   # downloads the listings and checks the SHA-256
+cd notebooks &amp;&amp; ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace catalogue_quality.ipynb</pre>
+  <p class="note">Source and code: <a href="https://github.com/sanjanamaini/MyntraFashion-analysis?utm_source=site&amp;utm_medium=project_page&amp;utm_campaign=myntra" data-track="repo" data-project="myntra">repository</a>.  Data: &quot;Myntra Fashion Clothing&quot;, a scrape of Myntra listings published on Kaggle; not redistributed.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <a href="mailto:sanjumaini18@gmail.com" data-track="email">sanjumaini18@gmail.com</a> &middot;
+  <a href="https://www.linkedin.com/in/sanjanamaini/" data-track="linkedin" rel="me">LinkedIn</a> &middot;
+  <a href="../">All projects</a>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body></html>

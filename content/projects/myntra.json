@@ -1,0 +1,215 @@
+{
+ "slug": "myntra",
+ "crumb": "Myntra catalogue audit",
+ "status": "Complete",
+ "stack": "Python, scikit-learn, empirical Bayes",
+ "title": "Myntra's \"Risky\" segment is a ratings cut-off: only [[531]] of its 18,319 products are reliably below 3.5 stars",
+ "hub": "Only [[531]] of 18,319 \"Risky\" Myntra products are reliably below 3.5 stars",
+ "description": "A K-Means segment of 18,319 low-rated Myntra products turns out to be a cut on the rating alone. Weighted by how many reviews each rating rests on, 531 are reliably poor, and discounting barely relates to quality.",
+ "standfirst": "A first version of this project clustered Myntra listings and read one cluster, [[18,319]] low-rated products on deep discounts, as discounting hiding a quality problem. Retested, the segment is a cut on the rating alone, most of its ratings rest on a handful of reviews, and once each rating is weighted by its evidence only [[531]] ([[2.9%]]) are reliably below 3.5 stars. Within the same brand and category, 10 more points of discount go with [[0.008]] fewer stars.",
+ "facts": [
+  [
+   "Listings scraped",
+   "526,564"
+  ],
+  [
+   "With a rating",
+   "190,412"
+  ],
+  [
+   "\"Risky\" segment",
+   "18,319"
+  ],
+  [
+   "Reliably below 3.5 stars",
+   "531"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The question",
+   "p": [
+    "A category manager with half a million listings wants to know which products to review or delist. The first version's answer was a whole segment of 18,319 products. The question here is whether deep discounts really go with poor products, and how many products the ratings can condemn once you account for how few reviews most of them have."
+   ]
+  },
+  {
+   "h": "The data",
+   "p": [
+    "A scrape of [[526,564]] Myntra listings published on Kaggle as \"Myntra Fashion Clothing\": brand, category, original and discounted price, average rating and review count. Only [[190,412]] carry a rating. The scrape's date and licence are not documented, so the repository publishes aggregates only and a script downloads the source file."
+   ]
+  },
+  {
+   "h": "The method",
+   "p": [
+    "The old clustering is rebuilt first and checked: silhouette never rises above [[0.30]] for any number of clusters, while the four-cluster cut is stable across bootstrap samples, so K-Means is slicing a smooth spread, not finding kinds of product. A two-level decision tree that splits on the rating alone reproduces \"Risky\" membership for [[96.4%]] of products.",
+    "A displayed rating is an average of a few reviews, so it is part quality and part noise. Fitting how the spread of ratings shrinks as review counts grow gives both parts: single reviews disagree by about [[1.09]] stars, while true quality varies by only [[0.34]]. Each rating is then pulled toward the catalogue mean in proportion to how little evidence it has (empirical Bayes), and a product counts as reliably poor when the chance its true rating is below 3.5 is 0.9 or more. The median \"Risky\" product has [[9]] reviews."
+   ],
+   "figure": {
+    "file": "myntra-shrinkage.png",
+    "w": 1742,
+    "h": 587,
+    "alt": "Left: the variance of displayed ratings falls as review counts rise, with a fitted line. Right: displayed ratings and their shrunk estimates against review count; ratings with few reviews are pulled hardest toward the mean.",
+    "caption": "Left: ratings built on fewer reviews scatter more; the fitted line gives the two spreads the shrinkage needs. Right: each displayed rating (grey) and its estimate after shrinkage (blue). Data: results/metrics.json."
+   }
+  },
+  {
+   "h": "What it found",
+   "p": [
+    "The first version could not test its own claim: its cleaning dropped the [[72,847]] rated products that sell at full price, so everything it analysed was discounted. With them back, full-price products average [[4.13]] stars against [[4.08]] for discounted ones.",
+    "Comparing products of the same brand and category ([[183,476]] products in [[4,029]] groups), discount depth barely relates to quality. Across the whole rated catalogue, [[911]] listings are reliably below 3.5 stars: that is the short list worth a category manager's time, and no brand with 20 or more rated products has a fifth of its range on it."
+   ],
+   "figure": {
+    "file": "myntra-by-discount.png",
+    "w": 1006,
+    "h": 524,
+    "alt": "Bar chart of the share of products reliably below 3.5 stars by discount band, all under about 1 percent.",
+    "caption": "Share of products reliably below 3.5 stars, by discount band. Reliably poor products are rare at every discount level. Data: results/metrics.json."
+   }
+  }
+ ],
+ "limits": [
+  "The scrape's date and terms are unknown, and reviews are not sales, so nothing here measures revenue or returns.",
+  "Ratings arrive as averages without their distribution, so the noise model is an approximation (R-squared [[0.89]]); the 531 is an estimate, not an exact count.",
+  "The within-brand comparison removes differences between brands and categories, not unmeasured ones such as a product's age or season."
+ ],
+ "changes": {
+  "h": "What the first version claimed",
+  "p": [
+   "It reported the \"Risky\" cluster as [[3.26]] stars on discounts of about 56%, and read it as discounting masking poor products. The cluster is real as a cut of the data, but it is a ratings threshold, its ratings are thin, and the discount story does not survive a comparison within brand and category."
+  ]
+ },
+ "reproduce": "python -m venv .venv && .venv/bin/pip install -r requirements.txt\n.venv/bin/python scripts/get_data.py   # downloads the listings and checks the SHA-256\ncd notebooks && ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace catalogue_quality.ipynb",
+ "repo": "MyntraFashion-analysis",
+ "credit": "Data: \"Myntra Fashion Clothing\", a scrape of Myntra listings published on Kaggle; not redistributed.",
+ "copy": [
+  {
+   "from": "MyntraFashion-analysis/results/figures/rating_shrinkage.png",
+   "to": "myntra-shrinkage.png"
+  },
+  {
+   "from": "MyntraFashion-analysis/results/figures/quality_by_discount.png",
+   "to": "myntra-by-discount.png"
+  }
+ ],
+ "og": {
+  "eyebrow": "Myntra catalogue audit · Python",
+  "big": "Only 531 of 18,319 \"Risky\" products are reliably below 3.5 stars",
+  "left": "sanjanamaini.github.io/myntra",
+  "right": "526,564 listings",
+  "size": 50,
+  "image": "myntra-by-discount.png"
+ },
+ "thumb": "myntra-by-discount.png",
+ "checks": [
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "rows",
+   "expect": 526564
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "rated",
+   "expect": 190412
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "v1_risky/products",
+   "expect": 18319
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "risky_reliably_low",
+   "expect": 531
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "risky_reliably_low_share",
+   "expect": 0.029,
+   "tol": 0.0006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "within_effect_per10",
+   "expect": -0.008,
+   "tol": 0.0006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "tree_accuracy_risky",
+   "expect": 0.964,
+   "tol": 0.0006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "eb_sigma",
+   "expect": 1.09,
+   "tol": 0.006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "eb_tau",
+   "expect": 0.34,
+   "tol": 0.006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "risky_median_reviews",
+   "expect": 9
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "rated_full_price",
+   "expect": 72847
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "full_price_mean_rating",
+   "expect": 4.13,
+   "tol": 0.006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "on_sale_mean_rating",
+   "expect": 4.08,
+   "tol": 0.006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "within_products",
+   "expect": 183476
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "within_groups",
+   "expect": 4029
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "catalogue_reliably_low",
+   "expect": 911
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "brands_with_fifth_or_more_reliably_low",
+   "expect": 0
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "eb_fit_r2",
+   "expect": 0.89,
+   "tol": 0.006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "v1_risky/rating",
+   "expect": 3.26,
+   "tol": 0.006
+  },
+  {
+   "file": "MyntraFashion-analysis/results/metrics.json",
+   "path": "silhouette/3",
+   "expect": 0.3,
+   "tol": 0.006
+  }
+ ]
+}

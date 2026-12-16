@@ -1,0 +1,163 @@
+{
+ "slug": "mutual-funds",
+ "crumb": "The Three Leaks: Indian mutual funds",
+ "status": "Complete, pre-registered",
+ "stack": "Python, factor models, bootstrap",
+ "title": "Commission, not bad timing or bad managers, is the biggest leak in Indian equity fund returns",
+ "hub": "Commission, not bad timing or bad managers, is the biggest leak in Indian equity fund returns",
+ "description": "In all 622 Indian equity funds with twin plans, the direct plan beat the regular one. A pre-registered study of every equity scheme since 2006 weighs commission, manager skill and investor timing on one dataset.",
+ "standfirst": "In all [[622]] Indian equity funds that sell a direct and a regular plan of the same portfolio, the direct plan earned more, by a median [[1.2%]] a year. Over May 2019 to December 2025 that commission cost investors [[1.25]] points a year and their own timing [[0.29]], while the managers' stock-picking was a small gain rather than a loss. Every test was registered before any return was computed.",
+ "facts": [
+  [
+   "Twin-plan funds",
+   "622"
+  ],
+  [
+   "Direct plan ahead",
+   "622 of 622"
+  ],
+  [
+   "Commission, a year",
+   "1.25 points"
+  ],
+  [
+   "Timing, a year",
+   "0.29 points"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The question",
+   "p": [
+    "An investor in an actively managed equity fund can fall behind a cheap index fund in three places: the distributor's commission, a manager who does not beat the market once luck is accounted for, and their own timing. India makes the first unusually clean to measure: since January 2013 every fund must offer a direct plan beside its regular plan, same portfolio, same manager, so the gap between the two is the price of distribution, fund by fund."
+   ]
+  },
+  {
+   "h": "The data",
+   "p": [
+    "AMFI's NAV history for every scheme from April 2006 to September 2026, closed and merged schemes included so there is no survivorship bias; the IIMA four-factor library; and AMFI's monthly flow reports. A check against a separate mirror of AMFI data matched all 2,376 month-end NAVs of 30 random schemes. No raw file is committed; the repository holds derived aggregates."
+   ]
+  },
+  {
+   "h": "The method",
+   "p": [
+    "Commission is each twin pair's direct-minus-regular return. Skill is four-factor alpha, with a false discovery method estimating what share of funds have truly positive alpha and a bootstrap of 2,000 zero-skill worlds to separate skill from luck. Timing compares the funds' time-weighted return with their investors' money-weighted return. SEBI's 2019 expense-ratio cap is tested as a natural experiment with placebo dates."
+   ],
+   "figure": {
+    "file": "mf-leaks.png",
+    "w": 1280,
+    "h": 640,
+    "alt": "Bar chart of the three leaks in points a year: commission 1.25 lost, timing 0.29 lost, skill 0.49 gained.",
+    "caption": "Points a year lost or gained by investors, May 2019 to December 2025, the one window where twin plans, consistent flow data and the factors all exist. Data: results/numbers.json."
+   }
+  },
+  {
+   "h": "What it found",
+   "p": [
+    "The commission leak is universal: positive in every one of the 622 pairs, and it has widened since 2013. Skill is real, and the registered hypothesis that it is rare fails: after the false discovery correction, [[29%]] of regular plans and [[60%]] of direct plans show truly positive alpha, and essentially none truly negative. The commission takes most of that edge.",
+    "The timing leak is mostly not timing. Investors earned [[14.28%]] a year against [[14.93%]] for their funds, but most of the gap is money arriving later as SIPs grew; shuffling flows only within each year, investors' timing is no worse than random. In rupees, at 2025 assets, commission costs about [[Rs 31,906 crore]] a year."
+   ]
+  }
+ ],
+ "limits": [
+  "Regular plans' share of equity assets is borrowed from AMFI's figure for SIP assets, so the rupee estimates come as a range (Rs 24,233 to 35,541 crore).",
+  "Funds are equal-weighted, and timing is measured on AMFI's aggregates, so it says nothing about any one investor.",
+  "The 2016 placebo for the 2019 rule moved too, in the other direction, and the 2019 narrowing faded within a year."
+ ],
+ "changes": {
+  "h": "What went wrong and was fixed",
+  "p": [
+   "One fund house sold only direct plans before 2013, so the code briefly built a direct-plan universe for years before direct plans existed. It showed up as an impossible result; direct plans now start in January 2013, as registered, and everything was rerun."
+  ]
+ },
+ "reproduce": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt\nmake all    # download from AMFI and IIMA, every analysis, scorecard, report\nmake test",
+ "repo": "three-leaks",
+ "credit": "Data: Association of Mutual Funds in India; IIMA Indian Fama-French-Momentum library (Agarwalla, Jacob and Varma 2013).",
+ "copy": [
+  {
+   "from": "three-leaks/results/figures/synthesis_leaks.png",
+   "to": "mf-leaks.png"
+  }
+ ],
+ "og": {
+  "eyebrow": "The Three Leaks · Indian mutual funds",
+  "big": "Commission is the biggest leak in Indian equity fund returns",
+  "left": "sanjanamaini.github.io/mutual-funds",
+  "right": "622 twin-plan funds",
+  "size": 50,
+  "image": "mf-leaks.png"
+ },
+ "thumb": "mf-leaks.png",
+ "checks": [
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "commission_pairs",
+   "expect": 622
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "commission_share_positive",
+   "expect": 1.0
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "commission_gap_median",
+   "expect": 0.012,
+   "tol": 0.0006
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "syn_commission",
+   "expect": 0.0125,
+   "tol": 0.0006
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "syn_timing",
+   "expect": 0.0029,
+   "tol": 0.0006
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "skill_reg_pi_plus",
+   "expect": 0.29,
+   "tol": 0.006
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "skill_dir_pi_plus",
+   "expect": 0.6,
+   "tol": 0.006
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "timing_mwr",
+   "expect": 0.1428,
+   "tol": 6e-05
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "timing_twr",
+   "expect": 0.1493,
+   "tol": 6e-05
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "syn_rs_commission_cr",
+   "expect": 31906,
+   "tol": 1
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "syn_rs_commission_low_cr",
+   "expect": 24233,
+   "tol": 1
+  },
+  {
+   "file": "three-leaks/results/numbers.json",
+   "path": "syn_rs_commission_high_cr",
+   "expect": 35541,
+   "tol": 1
+  }
+ ]
+}

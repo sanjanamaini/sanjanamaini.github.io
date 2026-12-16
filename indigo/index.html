@@ -29,7 +29,7 @@
 </div></header>
 <main class="wrap">
   <p class="crumb"><a href="../#projects">Projects</a> / When IndiGo broke</p>
-  <span class="status">Complete &middot; numbers checked 2026-10-09</span>
+  <span class="status">Complete &middot; numbers checked 2026-12-15</span>
   <h1>When IndiGo broke, about <span class="num">2.1 million</span> passengers simply did not fly</h1>
   <p class="standfirst">In December 2025, when its crew rostering collapsed, IndiGo carried <span class="num">1.88 million</span> fewer passengers than the season predicted. Other airlines carried <span class="num">0.23 million</span> fewer than their own norm, so about <span class="num">2.1 million</span> people did not fly at all. Routes where IndiGo was the only airline listed fell <span class="num">15.6</span> points against their own trend, against <span class="num">8.3</span> on routes it shared, and were still <span class="num">8.0</span> points behind on average from February to July 2026. By July, IndiGo held a record <span class="num">67.4%</span> of the market.</p>
   <dl class="facts">
@@ -67,12 +67,13 @@
   <h2><span class="n">06</span>What this does not show</h2>
   <div class="limits"><ul>
     <li>Who flew each route comes from public airport listings, not airline schedules. Current listings show a rival on <span class="num">2</span> of the <span class="num">3</span> largest IndiGo-only routes, so the groups blur and the measured gap is, if anything, too small.</li>
+    <li>Three of the six pre-registered robustness checks cannot rule out zero for the gap between IndiGo-only and shared routes: unweighted means, routes where both airport articles agree, and routes away from Delhi, Mumbai and Goa. The gap describes where most passengers were, not every small route.</li>
     <li>Monthly data cannot isolate the worst week, and the daily archive is missing 4 to 6 December.</li>
     <li>There are no fare data: the December fare caps are context, not measured.</li>
     <li>2026 had other shocks, including higher fuel prices and IndiGo&#x27;s 10% schedule cut to March. Comparing route groups with each other removes what hit the whole market, not what hit them differently.</li>
   </ul></div>
   <h2><span class="n">07</span>Checks and corrections</h2>
-  <p>Two bugs found by tests during the build and three reproducibility gaps found in a later review are logged with their effects; none changed a finding. Two fresh rebuilds give byte-identical files.</p>
+  <p>Five fixes are logged with their effects, two made before the results were written up and three found in a later review; none changed a finding. Two fresh rebuilds give byte-identical files.</p>
   <h2><span class="n">08</span>Reproduce it</h2>
   <pre>make setup
 make all      # every step, including dbt with 18 tests

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commission, not bad timing or bad managers, is the biggest leak in Indian equity fund returns | Sanjana Maini</title>
+<meta name="description" content="In all 622 Indian equity funds with twin plans, the direct plan beat the regular one. A pre-registered study of every equity scheme since 2006 weighs commission, manager skill and investor timing on one dataset.">
+<link rel="canonical" href="https://sanjanamaini.github.io/mutual-funds/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sanjana Maini">
+<meta property="og:title" content="Commission, not bad timing or bad managers, is the biggest leak in Indian equity fund returns | Sanjana Maini">
+<meta property="og:description" content="In all 622 Indian equity funds with twin plans, the direct plan beat the regular one. A pre-registered study of every equity scheme since 2006 weighs commission, manager skill and investor timing on one dataset.">
+<meta property="og:url" content="https://sanjanamaini.github.io/mutual-funds/">
+<meta property="og:image" content="https://sanjanamaini.github.io/og/mutual-funds.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B60'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-26Z4TV16K4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());var c={};try{var q=location.search;if(/[?&]me=1/.test(q))localStorage.setItem("sm_me","1");if(/[?&]me=0/.test(q))localStorage.removeItem("sm_me");if(localStorage.getItem("sm_me")==="1")c.traffic_type="internal"}catch(e){}gtag("config","G-26Z4TV16K4",c);</script>
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="mark" href="../">Sanjana Maini</a>
+  <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#about">About</a><a href="../#contact">Contact</a><button class="theme" type="button" id="t" aria-label="Switch light or dark mode">Light / dark</button></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../#projects">Projects</a> / The Three Leaks: Indian mutual funds</p>
+  <span class="status">Complete, pre-registered &middot; numbers checked 2026-12-15</span>
+  <h1>Commission, not bad timing or bad managers, is the biggest leak in Indian equity fund returns</h1>
+  <p class="standfirst">In all <span class="num">622</span> Indian equity funds that sell a direct and a regular plan of the same portfolio, the direct plan earned more, by a median <span class="num">1.2%</span> a year. Over May 2019 to December 2025 that commission cost investors <span class="num">1.25</span> points a year and their own timing <span class="num">0.29</span>, while the managers&#x27; stock-picking was a small gain rather than a loss. Every test was registered before any return was computed.</p>
+  <dl class="facts">
+    <div><dt>Twin-plan funds</dt><dd>622</dd></div>
+    <div><dt>Direct plan ahead</dt><dd>622 of 622</dd></div>
+    <div><dt>Commission, a year</dt><dd>1.25 points</dd></div>
+    <div><dt>Timing, a year</dt><dd>0.29 points</dd></div>
+  </dl>
+  <h2><span class="n">01</span>The question</h2>
+  <p>An investor in an actively managed equity fund can fall behind a cheap index fund in three places: the distributor&#x27;s commission, a manager who does not beat the market once luck is accounted for, and their own timing. India makes the first unusually clean to measure: since January 2013 every fund must offer a direct plan beside its regular plan, same portfolio, same manager, so the gap between the two is the price of distribution, fund by fund.</p>
+  <h2><span class="n">02</span>The data</h2>
+  <p>AMFI&#x27;s NAV history for every scheme from April 2006 to September 2026, closed and merged schemes included so there is no survivorship bias; the IIMA four-factor library; and AMFI&#x27;s monthly flow reports. A check against a separate mirror of AMFI data matched all 2,376 month-end NAVs of 30 random schemes. No raw file is committed; the repository holds derived aggregates.</p>
+  <h2><span class="n">03</span>The method</h2>
+  <p>Commission is each twin pair&#x27;s direct-minus-regular return. Skill is four-factor alpha, with a false discovery method estimating what share of funds have truly positive alpha and a bootstrap of 2,000 zero-skill worlds to separate skill from luck. Timing compares the funds&#x27; time-weighted return with their investors&#x27; money-weighted return. SEBI&#x27;s 2019 expense-ratio cap is tested as a natural experiment with placebo dates.</p>
+  <figure>
+    <div class="plate"><img src="../assets/fig/mf-leaks.png" width="1280" height="640" alt="Bar chart of the three leaks in points a year: commission 1.25 lost, timing 0.29 lost, skill 0.49 gained."></div>
+    <figcaption><strong>Figure.</strong> Points a year lost or gained by investors, May 2019 to December 2025, the one window where twin plans, consistent flow data and the factors all exist. Data: results/numbers.json.</figcaption>
+  </figure>
+  <h2><span class="n">04</span>What it found</h2>
+  <p>The commission leak is universal: positive in every one of the 622 pairs, and it has widened since 2013. Skill is real, and the registered hypothesis that it is rare fails: after the false discovery correction, <span class="num">29%</span> of regular plans and <span class="num">60%</span> of direct plans show truly positive alpha, and essentially none truly negative. The commission takes most of that edge.</p>
+  <p>The timing leak is mostly not timing. Investors earned <span class="num">14.28%</span> a year against <span class="num">14.93%</span> for their funds, but most of the gap is money arriving later as SIPs grew; shuffling flows only within each year, investors&#x27; timing is no worse than random. In rupees, at 2025 assets, commission costs about <span class="num">Rs 31,906 crore</span> a year.</p>
+  <h2><span class="n">05</span>What this does not show</h2>
+  <div class="limits"><ul>
+    <li>Regular plans&#x27; share of equity assets is borrowed from AMFI&#x27;s figure for SIP assets, so the rupee estimates come as a range (Rs 24,233 to 35,541 crore).</li>
+    <li>Funds are equal-weighted, and timing is measured on AMFI&#x27;s aggregates, so it says nothing about any one investor.</li>
+    <li>The 2016 placebo for the 2019 rule moved too, in the other direction, and the 2019 narrowing faded within a year.</li>
+  </ul></div>
+  <h2><span class="n">06</span>What went wrong and was fixed</h2>
+  <p>One fund house sold only direct plans before 2013, so the code briefly built a direct-plan universe for years before direct plans existed. It showed up as an impossible result; direct plans now start in January 2013, as registered, and everything was rerun.</p>
+  <h2><span class="n">07</span>Reproduce it</h2>
+  <pre>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+make all    # download from AMFI and IIMA, every analysis, scorecard, report
+make test</pre>
+  <p class="note">Source and code: <a href="https://github.com/sanjanamaini/three-leaks?utm_source=site&amp;utm_medium=project_page&amp;utm_campaign=mutual-funds" data-track="repo" data-project="mutual-funds">repository</a>.  Data: Association of Mutual Funds in India; IIMA Indian Fama-French-Momentum library (Agarwalla, Jacob and Varma 2013).</p>
+</main>
+<footer class="site"><div class="wrap">
+  <a href="mailto:sanjumaini18@gmail.com" data-track="email">sanjumaini18@gmail.com</a> &middot;
+  <a href="https://www.linkedin.com/in/sanjanamaini/" data-track="linkedin" rel="me">LinkedIn</a> &middot;
+  <a href="../">All projects</a>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body></html>
